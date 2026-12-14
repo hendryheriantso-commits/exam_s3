@@ -15,21 +15,21 @@
 
 | Champ | Valeur |
 |---|---|
-| Étudiant 1 : nom, prénom | |
-| Étudiant 1 : numéro étudiant | |
-| Étudiant 1 : user Git | |
-| Étudiant 2 : nom, prénom | |  
-| Étudiant 2 : numéro étudiant | |
-| Étudiant 2 : user Git | |
-| SGBD choisi (MySQL ou PostgreSQL) | |
-| Lien du dépôt Git | |
-| Date de dernière mise à jour | |
+| Étudiant 1 : nom, prénom | MIJORO Antsa Nomena |
+| Étudiant 1 : numéro étudiant | ETU004800|
+| Étudiant 1 : user Git |Antsa67 |
+| Étudiant 2 : nom, prénom |RAVALISAONA Hendry Heriantso |  
+| Étudiant 2 : numéro étudiant | ETU004777|
+| Étudiant 2 : user Git |hendryheriantso-commits |
+| SGBD choisi (MySQL ou PostgreSQL) |Mysql |
+| Lien du dépôt Git |https://github.com/hendryheriantso-commits/exam_s3.git |
+| Date de dernière mise à jour | 14/12/26|
 
 ## Avancement global
 
 | Partie | Progression (cases cochées / total) |
 |---|---|
-| 0. Préparation | / 6 |
+| 0. Préparation | 3/ 6 |
 | 1. Conception de la base | / 8 |
 | 2. Jeu de données de test | / 6 |
 | 3. Saisie des tournées | / 5 |
