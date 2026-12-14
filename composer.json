@@ -1,17 +1,13 @@
-{
-    "name": "demo/flight-sqlite",
-    "authors": [
-        {
-            "name": "Rojo Raben",
-            "email": "rojo.rabenanahary@gmail.com"
-        }
-    ],
+ {
+    "name": "cooperative/livraison-moto-sqlite",
+    "description": "TP Préparation Examen - Coopérative de livraison à moto (Flight MVC + SQLite)",
     "require": {
-        "flightphp/core": "^3.0"
+        "php": ">=8.0",
+        "flightphp/core": "^3.12"
     },
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\": ""
         }
     }
 }

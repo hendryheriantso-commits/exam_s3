@@ -31,7 +31,7 @@
 |---|---|
 | 0. Préparation | 3/ 6 |
 | 1. Conception de la base | 6/ 8 |
-| 2. Jeu de données de test | / 6 |
+| 2. Jeu de données de test | 2/ 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
 | 5. Pannes et disponibilité | / 5 |
@@ -45,25 +45,25 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ok ] | Dépôt Git créé et partagé avec l'enseignant |Antsa | À faire |creer un depot et puis ajourter un collaborateur ensuite clonnez et commit  |
-| [ ok] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée |Hendry | À faire | |
-| [ ok] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | À faire | |
-| [ ok] | Connexion à la base configurée et testée | | À faire | |
-| [ok ] | Répartition des tâches entre les deux membres du binôme | | À faire | |
-| [ok ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
+| [ok ] | Dépôt Git créé et partagé avec l'enseignant |Antsa | FAIT |creer un depot et puis ajourter un collaborateur ensuite clonnez et commit  |
+| [ ok] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée |Hendry | FAIT |FlightPHP installé et route / fonctionnelle |
+| [ ok] | Structure MVC en place (`controllers`, `models`, `views`, `config`) |Hendry |FAIT | Architecture PSR-4 configurée|
+| [ ok] | Connexion à la base configurée et testée |Antsa | FAIT|Connexion PDO SQLite avec clés étrangères activées (PRAGMA foreign_keys = ON) |
+| [ok ] | Répartition des tâches entre les deux membres du binôme |Antsa | FAIT | BDD/SQL pour Antsa, Flight MVC/Vues pour Hendry, revue commune|
+| [ok ] | Lecture complète du sujet et liste des questions au besoin |Antsa | fait| Règles métier vérifiées (aller-retour 2 * distance_km, base 25 jours/mois, taux historisés)|
 
 ## 1. Conception de la base de données
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | À faire | |
-| [ ] | Modèle conceptuel de données (MCD) dessiné | | À faire | |
-| [ ] | Modèle logique de données (MLD) rédigé | | À faire | |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
-| [ ] | Table des pannes de moto (date de début, date de fin) | | À faire | |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | À faire | |
+| [ok ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |Antsa | fait | Jeu de données complet et cohérent|
+| [ ok] | Modèle conceptuel de données (MCD) dessiné | | À faire | |
+| [ ok] | Modèle logique de données (MLD) rédigé | | À faire | |
+| [ok ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
+| [ ok] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
+| [ ok] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
+| [ok ] | Table des pannes de moto (date de début, date de fin) | | À faire | |
+| [ ok ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | À faire | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
