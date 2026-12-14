@@ -30,7 +30,7 @@
 | Partie | Progression (cases cochées / total) |
 |---|---|
 | 0. Préparation | 3/ 6 |
-| 1. Conception de la base | / 8 |
+| 1. Conception de la base | 6/ 8 |
 | 2. Jeu de données de test | / 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
