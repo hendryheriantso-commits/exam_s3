@@ -92,7 +92,7 @@ class CooperativeModel
             SELECT
                 DATE(t.date_debut) AS jour,
                 m.immatriculation AS moto,
-                (l.nom || ' ' || l.prenom) AS livreur,
+                CONCAT(l.nom, ' ', l.prenom) AS livreur,
                 COALESCE(SUM(2 * d.distance_km), 0) AS kilometres_effectues,
                 SUM(t.recette) AS montant_recette,
                 SUM(t.carburant) AS montant_carburant
@@ -145,7 +145,7 @@ class CooperativeModel
                 t.id,
                 DATE(t.date_debut) AS jour,
                 m.immatriculation AS moto,
-                (l.nom || ' ' || l.prenom) AS livreur,
+                CONCAT(l.nom, ' ', l.prenom) AS livreur,
                 z.nom AS zone,
                 t.recette,
                 t.carburant,
@@ -197,18 +197,19 @@ class CooperativeModel
 
     public function getTauxPannesParMois(): array
     {
+        // Nécessite MySQL 8+ (WITH) et des colonnes DATE pour pannes.date_debut / date_fin
         $sql = "
             WITH mois_distincts AS (
-                SELECT DISTINCT strftime('%Y', date_debut) AS annee, strftime('%m', date_debut) AS mois FROM pannes
+                SELECT DISTINCT YEAR(date_debut) AS annee, MONTH(date_debut) AS mois FROM pannes
                 UNION
-                SELECT DISTINCT strftime('%Y', date_fin) AS annee, strftime('%m', date_fin) AS mois FROM pannes
+                SELECT DISTINCT YEAR(date_fin) AS annee, MONTH(date_fin) AS mois FROM pannes
             ),
             bornes_mois AS (
                 SELECT
                     annee,
                     mois,
-                    (annee || '-' || mois || '-01') AS debut_mois,
-                    DATE(annee || '-' || mois || '-01', '+1 month', '-1 day') AS fin_mois
+                    DATE(CONCAT(annee, '-', LPAD(mois, 2, '0'), '-01')) AS debut_mois,
+                    LAST_DAY(DATE(CONCAT(annee, '-', LPAD(mois, 2, '0'), '-01'))) AS fin_mois
                 FROM mois_distincts
             )
             SELECT
@@ -218,16 +219,16 @@ class CooperativeModel
                 COALESCE(SUM(
                     CASE
                         WHEN p.id IS NULL THEN 0
-                        WHEN julianday(MIN(p.date_fin, b.fin_mois)) >= julianday(MAX(p.date_debut, b.debut_mois))
-                            THEN CAST(julianday(MIN(p.date_fin, b.fin_mois)) - julianday(MAX(p.date_debut, b.debut_mois)) + 1 AS INTEGER)
+                        WHEN LEAST(p.date_fin, b.fin_mois) >= GREATEST(p.date_debut, b.debut_mois)
+                            THEN DATEDIFF(LEAST(p.date_fin, b.fin_mois), GREATEST(p.date_debut, b.debut_mois)) + 1
                         ELSE 0
                     END
                 ), 0) AS jours_panne,
                 ROUND((COALESCE(SUM(
                     CASE
                         WHEN p.id IS NULL THEN 0
-                        WHEN julianday(MIN(p.date_fin, b.fin_mois)) >= julianday(MAX(p.date_debut, b.debut_mois))
-                            THEN CAST(julianday(MIN(p.date_fin, b.fin_mois)) - julianday(MAX(p.date_debut, b.debut_mois)) + 1 AS INTEGER)
+                        WHEN LEAST(p.date_fin, b.fin_mois) >= GREATEST(p.date_debut, b.debut_mois)
+                            THEN DATEDIFF(LEAST(p.date_fin, b.fin_mois), GREATEST(p.date_debut, b.debut_mois)) + 1
                         ELSE 0
                     END
                 ), 0) / 25.0) * 100.0, 2) AS taux_panne_pct
@@ -245,7 +246,7 @@ class CooperativeModel
         $sql = "
             SELECT
                 DATE(t.date_debut) AS jour,
-                (l.nom || ' ' || l.prenom) AS livreur,
+                CONCAT(l.nom, ' ', l.prenom) AS livreur,
                 m.immatriculation AS moto,
                 m.versement_minimum,
                 SUM(t.recette) AS versement_jour,
@@ -258,7 +259,7 @@ class CooperativeModel
             JOIN motos m ON m.id = t.moto_id
             JOIN parametres_salaire ps ON ps.id = (
                 SELECT ps2.id FROM parametres_salaire ps2
-                WHERE ps2.date_application <= (DATE(t.date_debut) || ' 23:59:59')
+                WHERE ps2.date_application <= CONCAT(DATE(t.date_debut), ' 23:59:59')
                 ORDER BY ps2.date_application DESC, ps2.id DESC
                 LIMIT 1
             )

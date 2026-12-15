@@ -4,6 +4,7 @@
 namespace App\Controllers;
 
 use App\Models\CooperativeModel;
+use Flight;
 use flight\Engine;
 
 class CooperativeController
@@ -19,13 +20,17 @@ class CooperativeController
 
     public function index(): void
     {
-        $this->app->render('layout', [
-            'title' => 'Accueil — Coopérative Moto',
-            'view' => 'home',
-            'data' => [
-                'liste_journaliere' => $this->model->getListeJournaliere(),
-                'benefice_jour' => $this->model->getBeneficeParJour(),
-            ],
+        // $this->app->render('layout', [
+        //     'title' => 'Accueil — Coopérative Moto',
+        //     'view' => 'home',
+        //     'data' => [
+        //         'liste_journaliere' => $this->model->getListeJournaliere(),
+        //         'benefice_jour' => $this->model->getBeneficeParJour(),
+        //     ],
+        // ]);
+        Flight::render('velo', [
+            'liste_journaliere' => $this->model->getListeJournaliere(),
+            'benefice_jour' => $this->model->getBeneficeParJour(),
         ]);
     }
 
